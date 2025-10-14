@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>ATC Simulator</title>
+	<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+	<div class="bg">
+		<div class="bg-image" aria-hidden="true"></div>
+		<div class="bg-glow bg-glow-1"></div>
+		<div class="bg-glow bg-glow-2"></div>
+		<div class="stars"></div>
+	</div>
+
+	<header class="app-header">
+		<div class="brand">
+			<svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M2 12l8-2 2-6 2 6 8 2-8 2-2 6-2-6-8-2z" fill="currentColor" opacity="0.85"/>
+			</svg>
+			<span>ATC Simulator</span>
+		</div>
+		<div class="header-actions">
+			<span class="status-pill" id="status">Idle</span>
+		</div>
+	</header>
+
+	<div class="container">
+		<h1 class="title">Speak to the tower. Clear the skies.</h1>
+		<p class="subtitle">Real‑time ATC training powered by AI voice.</p>
+
+		<div class="controls">
+			<div class="mic-wrapper">
+				<button id="micButton" aria-pressed="false" aria-label="Start talking">
+					<svg class="mic-icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+						<path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3z" fill="currentColor"/>
+						<path d="M19 11a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7.002 7.002 0 0 0 6 6.92V20H8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2h-3v-2.08A7.002 7.002 0 0 0 19 11z" fill="currentColor"/>
+					</svg>
+				</button>
+				<div class="pulse"></div>
+			</div>
+			<div class="hint">Click to start. Grant mic permission when prompted.</div>
+		</div>
+
+		<div class="card instructions-card">
+			<ol class="instructions">
+				<li>Enable your microphone when prompted.</li>
+				<li>Talk to the ATC AI first E.g. ATC are you there?. Then listen to the ATC AI. It may say things like:
+					<ul>
+						<li>"&lt;airline&gt; &lt;flight number&gt; requesting permission to land"</li>
+						<li>"&lt;airline&gt; &lt;flight number&gt; requesting permission to take off"</li>
+						<li>"&lt;airline&gt; &lt;flight number&gt; we have an emergency"</li>
+						<li>"&lt;airline&gt; &lt;flight number&gt; Mayday Mayday Mayday"</li>
+					</ul>
+				</li>
+				<li>You will respond with a phrase in the following format:
+					<ul>
+						<li>"&lt;airline&gt; &lt;flight number&gt; &lt;runway side&gt; cleared to land on runway &lt;runway no&gt;"</li>
+						<li>"&lt;airline&gt; &lt;flight number&gt; &lt;runway side&gt; cleared to take off on runway &lt;runway no&gt;"</li>
+						<li>"&lt;airline&gt; &lt;flight number&gt; &lt;runway side&gt; what's your emergency"</li>
+						<li>"&lt;airline&gt; &lt;flight number&gt; &lt;runway side&gt; proceed to land on priority on &lt;runway no&gt;"</li>
+					</ul>
+				</li>
+				<li>Valid runway numbers: 1–36 (magnetic heading).</li>
+				<li>Say “repeat” to hear the phrase again, or say “end game” to finish.</li>
+			</ol>
+			<div class="example">Example: <span>United 123 cleared to land on runway 11</span></div>
+		</div>
+
+	</div>
+
+	<script type="module">
+		import { pipeline, env } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.5/dist/transformers.min.js';
+		window.transformers = { pipeline, env };
+	</script>
+	<script src="/app.js"></script>
+</body>
+</html>
+
+
